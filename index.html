@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CaféTrack — Canteen Menu Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/reset.css" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+
+  <!-- HEADER / NAVBAR -->
+  <header class="navbar" id="navbar">
+    <div class="navbar__brand">
+      <span class="navbar__logo">☕</span>
+      <span class="navbar__name">CaféTrack</span>
+    </div>
+    <nav class="navbar__links">
+      <a href="#" class="nav-link active" data-page="home">Home</a>
+      <a href="#" class="nav-link" data-page="menu">Full Menu</a>
+      <a href="#" class="nav-link" data-page="specials">Daily Specials</a>
+      <a href="#" class="nav-link" data-page="cart">
+        Cart <span class="cart-badge" id="cartBadge">0</span>
+      </a>
+    </nav>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <!-- MOBILE NAV DRAWER -->
+  <div class="mobile-nav" id="mobileNav">
+    <a href="#" class="nav-link active" data-page="home">🏠 Home</a>
+    <a href="#" class="nav-link" data-page="menu">📋 Full Menu</a>
+    <a href="#" class="nav-link" data-page="specials">⭐ Daily Specials</a>
+    <a href="#" class="nav-link" data-page="cart">🛒 Cart</a>
+  </div>
+
+  <!-- PAGE CONTAINER -->
+  <main id="app">
+
+    <!-- ===== HOME PAGE ===== -->
+    <section class="page active" id="page-home">
+      <div class="hero">
+        <div class="hero__tag">Today is <span id="todayDate"></span></div>
+        <h1 class="hero__title">What's cooking<br><em>today?</em></h1>
+        <p class="hero__sub">Fresh daily specials · Full canteen menu · Live pricing</p>
+        <div class="hero__cta">
+          <button class="btn btn--primary" onclick="navigate('specials')">View Today's Specials</button>
+          <button class="btn btn--outline" onclick="navigate('menu')">Browse Full Menu</button>
+        </div>
+      </div>
+
+      <!-- STATS STRIP -->
+      <div class="stats-strip">
+        <div class="stat-card"><span class="stat-num" id="totalItems">0</span><span class="stat-label">Menu Items</span></div>
+        <div class="stat-card"><span class="stat-num" id="todaySpecials">0</span><span class="stat-label">Today's Specials</span></div>
+        <div class="stat-card"><span class="stat-num" id="categoriesCount">0</span><span class="stat-label">Categories</span></div>
+        <div class="stat-card"><span class="stat-num">₹<span id="avgPrice">0</span></span><span class="stat-label">Avg Price</span></div>
+      </div>
+
+      <!-- FEATURED SPECIALS PREVIEW -->
+      <section class="section">
+        <div class="section__header">
+          <h2 class="section__title">⭐ Today's Specials</h2>
+          <button class="btn btn--ghost" onclick="navigate('specials')">See all →</button>
+        </div>
+        <div class="card-grid" id="featuredSpecials"></div>
+      </section>
+
+      <!-- CATEGORY QUICK NAV -->
+      <section class="section">
+        <div class="section__header">
+          <h2 class="section__title">🍽️ Browse by Category</h2>
+        </div>
+        <div class="category-pills" id="categoryPills"></div>
+      </section>
+
+      <!-- POPULAR ITEMS -->
+      <section class="section">
+        <div class="section__header">
+          <h2 class="section__title">🔥 Most Popular</h2>
+          <button class="btn btn--ghost" onclick="navigate('menu')">Full menu →</button>
+        </div>
+        <div class="card-grid" id="popularItems"></div>
+      </section>
+    </section>
+
+    <!-- ===== FULL MENU PAGE ===== -->
+    <section class="page" id="page-menu">
+      <div class="page-hero">
+        <h2 class="page-hero__title">Full Menu</h2>
+        <p class="page-hero__sub">Everything we serve, with today's prices</p>
+      </div>
+
+      <!-- FILTER BAR -->
+      <div class="filter-bar">
+        <input type="text" class="search-input" id="menuSearch" placeholder="🔍  Search dishes..." />
+        <div class="filter-pills" id="menuFilterPills"></div>
+        <select class="sort-select" id="menuSort">
+          <option value="default">Sort: Default</option>
+          <option value="price-asc">Price: Low → High</option>
+          <option value="price-desc">Price: High → Low</option>
+          <option value="name-asc">Name: A → Z</option>
+          <option value="popular">Most Popular</option>
+        </select>
+      </div>
+
+      <!-- MENU GRID -->
+      <div class="card-grid" id="menuGrid"></div>
+      <p class="empty-state" id="menuEmpty" style="display:none">No items found. Try a different search.</p>
+    </section>
+
+    <!-- ===== DAILY SPECIALS PAGE ===== -->
+    <section class="page" id="page-specials">
+      <div class="page-hero specials-hero">
+        <div class="specials-badge">LIMITED TODAY</div>
+        <h2 class="page-hero__title">Today's Specials</h2>
+        <p class="page-hero__sub">Chef's picks — freshly prepared, available while stocks last</p>
+        <div class="countdown-strip">
+          <span>Resets in:</span>
+          <span id="countdown" class="countdown-timer">--:--:--</span>
+        </div>
+      </div>
+      <div class="card-grid specials-grid" id="specialsGrid"></div>
+    </section>
+
+    <!-- ===== CART PAGE ===== -->
+    <section class="page" id="page-cart">
+      <div class="page-hero">
+        <h2 class="page-hero__title">Your Order</h2>
+        <p class="page-hero__sub">Review items before placing order</p>
+      </div>
+      <div class="cart-layout">
+        <div class="cart-items" id="cartItems">
+          <div class="empty-cart" id="emptyCart">
+            <span class="empty-cart__icon">🛒</span>
+            <p>Your cart is empty</p>
+            <button class="btn btn--primary" onclick="navigate('menu')">Browse Menu</button>
+          </div>
+        </div>
+        <div class="cart-summary" id="cartSummary" style="display:none">
+          <h3 class="summary__title">Order Summary</h3>
+          <div class="summary__rows" id="summaryRows"></div>
+          <div class="summary__divider"></div>
+          <div class="summary__total">
+            <span>Total</span>
+            <span id="cartTotal">₹0</span>
+          </div>
+          <div class="summary__gst">
+            <span>GST (5%)</span>
+            <span id="cartGST">₹0</span>
+          </div>
+          <div class="summary__grand">
+            <span>Grand Total</span>
+            <span id="cartGrand">₹0</span>
+          </div>
+          <button class="btn btn--primary btn--full" id="placeOrderBtn">Place Order 🎉</button>
+          <button class="btn btn--outline btn--full" onclick="clearCart()">Clear Cart</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- TOAST NOTIFICATION -->
+  <div class="toast" id="toast"></div>
+
+  <!-- ITEM DETAIL MODAL -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal" id="modal">
+      <button class="modal__close" id="modalClose">✕</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <!-- ORDER SUCCESS MODAL -->
+  <div class="modal-overlay" id="successOverlay" style="display:none">
+    <div class="modal modal--success">
+      <div class="success-icon">🎉</div>
+      <h3>Order Placed!</h3>
+      <p>Your order has been sent to the canteen.<br>Estimated time: <strong>15–20 minutes</strong></p>
+      <p class="order-id">Order ID: <span id="orderId"></span></p>
+      <button class="btn btn--primary" onclick="closeSuccess()">Back to Menu</button>
+    </div>
+  </div>
+
+  <script src="data/menuData.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/filters.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/router.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

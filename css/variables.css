@@ -1,0 +1,55 @@
+:root {
+  /* ── PALETTE ── */
+  --cream:    #FAF6EF;
+  --cream-dk: #F0E9DC;
+  --brown:    #2C1A0E;
+  --brown-md: #5C3D1E;
+  --brown-lt: #8B5E3C;
+  --amber:    #D97706;
+  --amber-lt: #FCD34D;
+  --green:    #166534;
+  --green-lt: #DCFCE7;
+  --red:      #B91C1C;
+  --red-lt:   #FEE2E2;
+  --white:    #FFFFFF;
+  --gray-100: #F5F5F4;
+  --gray-200: #E7E5E4;
+  --gray-400: #A8A29E;
+  --gray-600: #78716C;
+  --gray-800: #292524;
+
+  /* ── TYPOGRAPHY ── */
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body:    'DM Sans', sans-serif;
+  --font-mono:    'DM Mono', monospace;
+
+  /* ── SPACING ── */
+  --gap-xs:  4px;
+  --gap-sm:  8px;
+  --gap-md:  16px;
+  --gap-lg:  24px;
+  --gap-xl:  40px;
+  --gap-2xl: 64px;
+
+  /* ── RADIUS ── */
+  --r-sm: 6px;
+  --r-md: 12px;
+  --r-lg: 20px;
+  --r-xl: 32px;
+  --r-full: 9999px;
+
+  /* ── SHADOW ── */
+  --shadow-sm: 0 1px 3px rgba(44,26,14,.08), 0 1px 2px rgba(44,26,14,.06);
+  --shadow-md: 0 4px 16px rgba(44,26,14,.12);
+  --shadow-lg: 0 16px 48px rgba(44,26,14,.18);
+  --shadow-card: 0 2px 8px rgba(44,26,14,.08);
+
+  /* ── TRANSITION ── */
+  --ease: cubic-bezier(.4,0,.2,1);
+  --fast: 150ms;
+  --normal: 250ms;
+  --slow: 400ms;
+
+  /* ── NAVBAR ── */
+  --navbar-h: 68px;
+}
